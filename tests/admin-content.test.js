@@ -233,7 +233,7 @@ test("profile assistant draft is isolated from the original public setting and o
   assert.equal(publicProfile(store.setting("profile")).portrait, undefined);
   assert.equal(draft.draft.name, "草稿名字");
   assert.equal(draft.live.name, "测试用户");
-  assert.equal(draft.target, "https://mumao.site/?page=about");
+  assert.equal(draft.target, "https://mumao.cc/?page=about");
   assert.equal(adminList(store, "profile").length, 1);
   const published = mutation(store, draft, "publish");
   assert.equal(store.setting("profile").name, "草稿名字");
@@ -472,7 +472,7 @@ test("all mutating operations require current versions and publication cannot sn
   fails(() => mutation(store, draft, "publish", { title: "未经预览的替换" }));
   fails(() =>
     mutation(store, draft, "unpublish", undefined, {
-      target: "https://mumao.site/?post=other",
+      target: "https://mumao.cc/?post=other",
     }),
   );
 });

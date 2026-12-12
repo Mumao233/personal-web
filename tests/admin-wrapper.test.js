@@ -65,7 +65,7 @@ const preview = (overrides) => ({
       id: "post-1",
       version: "version-1",
       action: "publish",
-      target: "https://mumao.site/?article=posts&id=post-1",
+      target: "https://mumao.cc/?article=posts&id=post-1",
       draft: { title: "草稿", content: doc("正文") },
       live: { title: "线上旧版", body: "现有正文" },
       changes: ["title", "content"],
@@ -457,10 +457,9 @@ test("unsupported upload types, too many files, malformed base64 and non-content
 });
 
 test("media references are limited to trusted upload basenames; paths and foreign hosts are excluded", () => {
-  assert.equal(
-    uploadName("https://mumao.site/uploads/private.png"),
-    "private.png",
-  );
+  for (const origin of ["https://mumao.cc", "https://mumao.site"]) {
+    assert.equal(uploadName(`${origin}/uploads/private.png`), "private.png");
+  }
   for (const value of [
     "/uploads/../secret.png",
     "/uploads/a%2fsecret.png",

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "../shared/site-origin.js";
 // Shared content operations for the existing administrator and the local assistant.
 // This module has no database initialization, network access, accounts or secrets.
 import { randomUUID } from "node:crypto";
@@ -325,8 +326,8 @@ function source(store, kind, id) {
 export function adminTarget(kind, id) {
   checkKind(kind);
   checkId(kind, id);
-  if (kind === "profile") return "https://mumao.site/?page=about";
-  return `https://mumao.site/?${{ posts: "post", projects: "project", stories: "story", surveys: "survey" }[kind]}=${encodeURIComponent(id)}`;
+  if (kind === "profile") return `${SITE_ORIGIN}/?page=about`;
+  return `${SITE_ORIGIN}/?${{ posts: "post", projects: "project", stories: "story", surveys: "survey" }[kind]}=${encodeURIComponent(id)}`;
 }
 export function adminGet(store, kind, id) {
   checkKind(kind);

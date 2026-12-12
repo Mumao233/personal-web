@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "./site-origin.js";
 const pages = {
   home: ["个人空间", "学习、作品、文字，以及对世界的持续观察。"],
   about: ["关于我", "一些经历、正在关注的事，以及联系我的方式。"],
@@ -15,7 +16,7 @@ export function resolvePageRoute(input) {
   const query =
     input instanceof URLSearchParams
       ? input
-      : new URL(input, "https://mumao.site").searchParams;
+      : new URL(input, SITE_ORIGIN).searchParams;
   if (query.has("answer"))
     return {
       page: "us",
@@ -88,7 +89,7 @@ function publicImage(value, origin) {
 // raw database record here. Explicit unpublished records are rejected as well.
 export function buildPublicPageMetadata({
   url,
-  origin = "https://mumao.site",
+  origin = SITE_ORIGIN,
   publicData = {},
 }) {
   const base = trustedOrigin(origin);

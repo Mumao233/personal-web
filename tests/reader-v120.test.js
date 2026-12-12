@@ -29,7 +29,7 @@ const originals = new Map();
 before(async () => {
   dom = new JSDOM(
     "<button id='before'>之前的按钮</button><div id='app'></div>",
-    { url: "https://mumao.site/", pretendToBeVisual: true },
+    { url: "https://mumao.cc/", pretendToBeVisual: true },
   );
   for (const key of [
     "window",
@@ -168,14 +168,13 @@ test("server metadata is escaped, canonicalized and never reads private answers 
   };
   const metadata = buildPublicPageMetadata({
     url: "/?page=notes&project=p&utm_source=x",
-    origin: "https://mumao.site",
     publicData,
   });
   assert.equal(
     metadata.canonical,
-    "https://mumao.site/?page=projects&project=p",
+    "https://mumao.cc/?page=projects&project=p",
   );
-  assert.equal(metadata.image, "https://mumao.site/uploads/test.jpg");
+  assert.equal(metadata.image, "https://mumao.cc/uploads/test.jpg");
   const html = injectPageMetadata(
     '<html><head><title>旧标题</title><meta name="description" content="old"></head></html>',
     metadata,
@@ -349,7 +348,7 @@ const reply = (data, status = 200) => ({
   json: async () => data,
 });
 const renderApp = async () => {
-  dom.reconfigure({ url: "https://mumao.site/?page=notes&project=p" });
+  dom.reconfigure({ url: "https://mumao.cc/?page=notes&project=p" });
   sessionStorage.setItem("greeted", "1");
   root = createRoot(document.getElementById("app"));
   await act(() => root.render(React.createElement(App)));

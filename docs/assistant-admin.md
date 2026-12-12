@@ -225,7 +225,7 @@ node scripts/admin-workbench.mjs --help
       "kind": "posts",
       "id": "真实ID",
       "expectedVersion": "从get返回的完整version",
-      "target": "https://mumao.site/?post=真实ID"
+      "target": "https://mumao.cc/?post=真实ID"
     }
   ]
 }
@@ -254,7 +254,7 @@ v1.2.0 的照片故事预览先显示**公开投影**：城市档位只显示代
       "kind": "posts",
       "id": "真实ID",
       "expectedVersion": "与预览相同的完整version",
-      "target": "https://mumao.site/?post=真实ID"
+      "target": "https://mumao.cc/?post=真实ID"
     }
   ]
 }
@@ -262,7 +262,7 @@ v1.2.0 的照片故事预览先显示**公开投影**：城市档位只显示代
 
 成功后返回 `results`，发布项包含实际 `url`；将其返回用户。不得仅凭预览地址声称已经发布。
 
-目标固定来自读取结果的 `target`，包括 `?post=ID`、`?project=ID`、`?story=ID`、`?survey=ID`；资料目标是 `https://mumao.site/?page=about`。不可发布到任意网址或另一个站点。
+目标固定来自读取结果的 `target`，包括 `?post=ID`、`?project=ID`、`?story=ID`、`?survey=ID`；资料目标是 `https://mumao.cc/?page=about`。不可发布到任意网址或另一个站点。
 
 下架使用相同流程，将操作改为 `unpublish`；必须预览并获明确确认。个人资料不支持 `unpublish`。问卷下架不删除历史答卷；内容中的 `closed` 可以关闭接收新答卷，发布时应同时核对该标志和起止时间。
 

@@ -1,10 +1,10 @@
+import { SITE_DOMAIN, SITE_ORIGIN, SITE_ORIGINS } from "../shared/site-origin.js";
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { decodeBase64 } from "../server/base64.js";
 import { publicContent } from "../server/content.js";
 
-const ORIGIN = "https://mumao.site";
 const labels = {
   posts: "随笔",
   projects: "作品与项目",
@@ -47,9 +47,7 @@ export function uploadName(value) {
     try {
       const url = new URL(value);
       if (
-        ![ORIGIN, "http://mumao.site", "http://8.138.100.213"].includes(
-          url.origin,
-        ) ||
+        !SITE_ORIGINS.includes(url.origin) ||
         url.username ||
         url.password ||
         url.search ||
@@ -78,7 +76,7 @@ function safeLink(value) {
   )
     return "";
   try {
-    const url = new URL(value, ORIGIN);
+    const url = new URL(value, SITE_ORIGIN);
     return ["http:", "https:", "mailto:", "tel:"].includes(url.protocol) &&
       !url.username &&
       !url.password
@@ -331,7 +329,7 @@ export function renderPreview(preview, files = {}) {
       return `<article><header><p class="eyebrow">${escapeHtml(labels[item.kind] || item.kind)} · ${escapeHtml(actions[item.action] || item.action)}</p><p class="metadata">ID：${escapeHtml(item.id || "待创建")} · 版本：${escapeHtml(item.version ?? "新内容")}</p><p>发布目标：${link(item.target || preview.target || "", item.target || preview.target || "仅保存草稿", files)}</p>${changes.length ? `<p>变更字段：${changes.map((change) => escapeHtml(typeof change === "string" ? change : change.field || change.key || JSON.stringify(change))).join("、")}</p>` : ""}${item.stale ? '<p class="notice">线上已更新：需要重新读取并合并后预览。</p>' : ""}${item.action === "unpublish" ? '<p class="notice">本次操作将停止公开展示；问卷同时停止接收新答卷，历史答卷保留。</p>' : ""}</header><div class="candidate">${content(item.kind, item.draft || item.live, files)}</div>${item.live ? `<details><summary>展开核对目前线上内容</summary>${content(item.kind, item.live, files)}</details>` : ""}</article>`;
     })
     .join("");
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><title>本机内容预览 · mumao.site</title><style>
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><title>本机内容预览 · ${SITE_DOMAIN}</title><style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#090d12;color:#f1ece3}*{box-sizing:border-box}body{margin:0;line-height:1.8}main{max-width:980px;margin:auto;padding:36px 24px 80px}h1,h2,h3{line-height:1.4}h1{font-size:28px}h2{font-size:25px}h3{font-size:19px}a{color:#a9cef0;overflow-wrap:anywhere}article{background:#111820;border:1px solid #35414e;border-radius:12px;padding:28px;margin:30px 0}article>header{overflow-wrap:anywhere;border-bottom:1px solid #46515d;margin-bottom:26px;padding-bottom:14px}.eyebrow{color:#deb889;font-weight:700}.metadata,figcaption{color:#adbac6;font-size:14px}.notice{border-left:3px solid #deb889;padding:10px 16px;background:#24211e}.body,.candidate,.album{display:flow-root}.body p{white-space:normal;overflow-wrap:anywhere}.excerpt{color:#b7c2cb}.image{max-width:100%;margin:20px 0}.image img{display:block;width:100%;height:auto;border-radius:6px}.image figcaption{text-align:center;margin-top:7px}.align-left{float:left;margin:10px 24px 14px 0}.align-right{float:right;margin:10px 0 14px 24px}.align-center{clear:both;margin-left:auto;margin-right:auto}.width-25{width:25%}.width-50{width:50%}.width-75{width:75%}.width-100{width:100%}.missing-media{border:1px dashed #66727e;padding:20px;overflow-wrap:anywhere}blockquote{border-left:3px solid #c89b6b;margin:18px 0;padding:0 20px;color:#c8d0d8}hr{border:0;border-top:1px solid #44515c}details{clear:both;margin-top:28px;border-top:1px solid #44515c;padding-top:18px}summary{cursor:pointer;color:#c4d8e8}.profile-field{display:grid;grid-template-columns:140px 1fr;gap:16px;margin:12px 0}.profile-field dd{margin:0;overflow-wrap:anywhere}.hidden-field{opacity:.65;text-decoration:line-through}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #44515c;padding:12px;text-align:center}th:first-child{text-align:left;min-width:180px}.question{padding:12px 0;border-bottom:1px solid #35414e}.rule{font-size:14px;color:#dfc29f}.options{list-style:none;padding:0}.answer-placeholder{border:1px dashed #687888;padding:18px;color:#b3bdc8}footer{color:#adbac6;font-size:13px}@media(max-width:640px){main{padding:20px 12px 50px}article{padding:18px}.image{float:none;width:100%;margin:16px 0}.profile-field{grid-template-columns:1fr;gap:2px}}@media print{:root{color-scheme:light;background:#fff;color:#111}article{background:#fff}main{max-width:none}.metadata,figcaption{color:#444}a{color:#234}article{break-inside:avoid}}
 </style></head><body><main><h1>发布前核对</h1><p class="notice">这是保存在本机的私有预览，没有公开草稿链接。打开此页不会保存、发布或提交任何内容。</p><p>影响数量：${escapeHtml(preview.impactCount ?? preview.items.length)} 项 · 预览有效期至：${escapeHtml(preview.expiresAt || "见命令返回值")}</p>${cards}<footer>请在聊天中明确指定内容与发布目标后再授权发布。过期或内容版本变化后须重新预览。排版用于核对内容，正式页面沿用网站样式。文件可能包含未发布资料，请勿上传到 Git 或公开目录。</footer></main></body></html>`;
 }

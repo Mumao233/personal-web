@@ -1,3 +1,4 @@
+import { SITE_ORIGIN, SITE_ORIGINS } from "../shared/site-origin.js";
 import RPCClient from "@alicloud/pop-core";
 import { list, get, put, setting } from "./store.js";
 import { randomUUID } from "node:crypto";
@@ -34,7 +35,8 @@ export function normalizeSiteOrigin(value, { allowEmpty = false } = {}) {
       /^(localhost|127(?:\.\d{1,3}){3}|\[::1\]|0\.0\.0\.0)$/i.test(url.hostname)
     )
       throw Error();
-    return url.origin;
+    // Existing notification settings can still point at a retired site address.
+    return SITE_ORIGINS.includes(url.origin) ? SITE_ORIGIN : url.origin;
   } catch {
     throw Object.assign(
       Error("请配置有效的公网网站地址（http 或 https 域名／公网 IP）。"),

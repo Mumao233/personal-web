@@ -2,7 +2,7 @@
 
 用户已于 2026-10-13 授权：以当前网站发布 `v1.0.0`；此后每次要求更新网站，完成并验证后，自动变更版本号、部署阿里云并发布 GitHub Release。这是执行网站更新时的持续约定，不是后台定时任务。
 
-线上网站：<https://mumao.site/>。源码及发布记录：<https://github.com/Mumao233/personal-web>。
+线上网站：<https://mumao.cc/>。源码及发布记录：<https://github.com/Mumao233/personal-web>。
 
 ## 版本规则
 

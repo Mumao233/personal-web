@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "../shared/site-origin.js";
 import { spawn } from "node:child_process";
 import {
   readFile,
@@ -550,7 +551,7 @@ async function main() {
           ],
           instance: INSTANCE,
           region: REGION,
-          site: "https://mumao.site/",
+          site: `${SITE_ORIGIN}/`,
           note: "默认保存草稿；发布和批量操作须先预览并得到用户明确授权。",
         }) + "\n",
       );

@@ -1,3 +1,4 @@
+import { SITE_DOMAIN } from "../shared/site-origin.js";
 // Copy for the homepage that has no home in the admin yet.
 // Project, essay, photo and survey content always comes from /api/public.
 
@@ -79,7 +80,7 @@ export const builtInWorks = {
 
 export const footerContent = {
   name: "Lin Jiacheng",
-  domain: "mumao.site",
+  domain: SITE_DOMAIN,
   owner: "林珈诚",
   github: "https://github.com/Mumao233",
 };

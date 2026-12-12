@@ -1,3 +1,4 @@
+import { SITE_ORIGINS } from "../shared/site-origin.js";
 import multer from "multer";
 import sharp from "sharp";
 import { randomUUID } from "node:crypto";
@@ -18,8 +19,9 @@ function references(value, name) {
     try {
       const url = new URL(value);
       // Trust configured site origins, never a request's client-controlled Host.
-      const origins = (process.env.PUBLIC_ORIGINS || "https://mumao.site,http://mumao.site,http://8.138.100.213")
-        .split(",").map(origin => new URL(origin.trim()).origin);
+      const origins = process.env.PUBLIC_ORIGINS
+        ? process.env.PUBLIC_ORIGINS.split(",").map(origin => new URL(origin.trim()).origin)
+        : SITE_ORIGINS;
       return !url.username && !url.password && origins.includes(url.origin) && url.pathname === `/uploads/${name}`;
     } catch { return false; }
   }

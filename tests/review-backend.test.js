@@ -669,7 +669,17 @@ test("notification recovery associates legacy tasks, scrubs orphans, preserves u
   assert.equal(attempts, 1);
   assert.equal(get("outbox", "legacy").status, "sent");
   assert.equal(get("outbox", "legacy").attempts, 2);
+});
+
+test("notification links migrate old site origins and preserve custom sites", () => {
   assert.throws(() => notificationLink({}, "synthetic"));
+  for (const siteUrl of ["https://mumao.site", "http://mumao.site", "https://mumao.cc"]) {
+    assert.equal(notificationLink({ siteUrl }, "synthetic"), "https://mumao.cc/?answer=synthetic");
+  }
+  assert.equal(
+    notificationLink({ siteUrl: "https://mumao.site.example.test" }, "synthetic"),
+    "https://mumao.site.example.test/?answer=synthetic",
+  );
   assert.equal(
     normalizeSiteOrigin("https://example.test/path?page=us"),
     "https://example.test",

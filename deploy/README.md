@@ -1,6 +1,15 @@
 # 阿里云部署记录
 
-当前使用域名 HTTPS：<https://mumao.site/>，太阳系为 <https://mumao.site/solar/>。以下保留历史部署记录；新部署按文末 v1.0.1 要求和 [版本发布流程](../docs/releases.md) 操作。
+当前主站为 <https://mumao.cc/>，太阳系为 <https://mumao.cc/solar/>。发布步骤见 [版本发布流程](../docs/releases.md)。
+
+## v2.0.1 主域名配置
+
+- 将 `personal-web-cc.nginx.conf` 安装为 `/etc/nginx/sites-available/personal-web-cc` 并从 `sites-enabled` 链接到它。仅匹配 `mumao.cc` 和 `www.mumao.cc`。原 `personal-web.nginx.conf` 继续服务旧域名与历史 IP 入口。不要覆盖其他站点的配置。
+- 新主机首次签发证书前只启用 80 端口段，创建目录 `/var/www/personal-web-acme/.well-known/acme-challenge`。运行 `nginx -t` 后平滑加载，然后执行 `certbot certonly --webroot -w /var/www/personal-web-acme --cert-name mumao.cc -d mumao.cc -d www.mumao.cc`。安装完整配置前确认两个证书路径及 TLS 公用配置存在。
+- 将 `60-personal-web-cc` 安装到 `/etc/letsencrypt/renewal-hooks/deploy/`，属主为 root，权限 0750。用 `nginx -t && systemctl reload nginx` 加载并检查 `certbot.timer`。通过 `certbot renew --cert-name mumao.cc --dry-run` 单独检查续期。
+- 公网核验首页、跳转、健康接口、太阳系、九格和管理登录入口。通知与分享默认指向新主站。若通过环境变量覆盖 `PUBLIC_SITE_ORIGIN` 或 `PUBLIC_ORIGINS`，请同步更新并保留历史媒体来源。
+
+以下为历史部署记录。
 
 ## 首次部署记录（仅 HTTP 阶段）
 

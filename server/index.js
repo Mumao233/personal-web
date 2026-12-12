@@ -827,7 +827,7 @@ app.get(["/nine-grid", "/nine-grid/"], asyncRoute(async (req, res) => {
 function pageHtml(html, req) {
   return injectPageMetadata(html, buildPublicPageMetadata({
     url: req.originalUrl,
-    origin: process.env.PUBLIC_SITE_ORIGIN || "https://mumao.site",
+    origin: process.env.PUBLIC_SITE_ORIGIN || undefined,
     publicData: publicData({ summary: true }),
   }));
 }

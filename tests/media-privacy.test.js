@@ -89,7 +89,7 @@ before(async () => {
   base = `http://127.0.0.1:${port}`;
   child = spawn(process.execPath, ['server/index.js', '--production'], {
     env: { ...process.env, DATA_DIR: directory, PORT: String(port), TEST_MODE: '1', ATLAS_ENABLED: '0',
-      PUBLIC_ORIGINS: 'https://mumao.site,http://mumao.site,http://8.138.100.213' },
+      PUBLIC_ORIGINS: '' },
     windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
   });
   await new Promise((ok, fail) => {
@@ -241,8 +241,12 @@ test('published absolute PDF and image references authorize only configured site
   const uploadedPdf = await upload(pdf, 'absolute-project-link.pdf', 'application/pdf');
   assert.equal(uploadedPdf.status, 200);
   const pdfUrl = uploadedPdf.data.files[0].url;
+  const origins = [
+    ['https://example.test', 401], ['https://mumao.cc.example.test', 401],
+    ['https://mumao.cc', 200], ['https://mumao.site', 200],
+  ];
   let project;
-  for (const origin of ['https://example.test', 'https://mumao.site']) {
+  for (const [origin, status] of origins) {
     const saved = await api('/admin/projects/' + (project?.id || 'new') + '/draft', 'PUT', {
       revision: project?.revision || 0,
       title: 'Isolated absolute PDF project link', link: origin + pdfUrl,
@@ -252,17 +256,17 @@ test('published absolute PDF and image references authorize only configured site
     assert.equal(published.status, 200, JSON.stringify(published.data));
     project = published.data;
     const served = await getMedia(pdfUrl);
-    assert.equal(served.status, origin === 'https://mumao.site' ? 200 : 401, origin);
+    assert.equal(served.status, status, origin);
     if (served.status === 200) assert.deepEqual(served.buffer, pdf);
   }
   const uploadedImage = await upload(gpsJpeg, 'absolute-cover.jpg', 'image/jpeg');
   assert.equal(uploadedImage.status, 200);
   const imageUrl = uploadedImage.data.files[0].url;
   let post;
-  for (const origin of ['https://example.test', 'https://mumao.site']) {
+  for (const [origin, status] of origins) {
     post = await publication(await draft(origin + imageUrl, post));
     const served = await getMedia(imageUrl);
-    assert.equal(served.status, origin === 'https://mumao.site' ? 200 : 401, origin);
+    assert.equal(served.status, status, origin);
     if (served.status === 200) await verifyCleanImage(served.buffer);
   }
 });

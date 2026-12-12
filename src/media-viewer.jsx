@@ -1,3 +1,4 @@
+import { SITE_ORIGIN, SITE_ORIGINS } from "../shared/site-origin.js";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, ArrowLeft, ArrowRight } from "@phosphor-icons/react";
@@ -7,8 +8,10 @@ const FLIP_MS = 280;
 
 export function imageKey(src) {
   try {
-    return new URL(src, globalThis.location?.origin || "https://mumao.site")
-      .href;
+    const url = new URL(src, globalThis.location?.origin || SITE_ORIGIN);
+    if (url.pathname.startsWith("/uploads/") && SITE_ORIGINS.includes(url.origin))
+      return SITE_ORIGIN + url.pathname + url.search + url.hash;
+    return url.href;
   } catch {
     return src;
   }

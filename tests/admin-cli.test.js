@@ -239,7 +239,7 @@ test("preview is read-only and publication requires approval bound to content an
   const result = await run(dir, request);
   assert.equal(result.results[0].published, true);
   assert.equal(result.results[0].live.title, "Ready draft");
-  assert.equal(result.results[0].target, "https://mumao.site/?post=one");
+  assert.equal(result.results[0].target, "https://mumao.cc/?post=one");
   assert.equal((await run(dir, request)).replayed, true);
 });
 test("expired and stale previews fail without overwriting later drafts", async () => {
