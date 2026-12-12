@@ -76,6 +76,16 @@ export const builtInWorks = {
     meta: "2026.10 · 工具",
     action: "开始制作",
   },
+  christmasTree: {
+    id: "christmas-tree",
+    builtIn: true,
+    href: "https://tree.mumao.cc/",
+    cover: "/images/christmas-tree.png",
+    title: "平安夜圣诞树",
+    excerpt: "种一棵圣诞树，邀请朋友把留言挂成圣诞球，等到平安夜 20:00 再拆开。",
+    category: "交互作品",
+    meta: "交互作品",
+  },
 };
 
 export const footerContent = {

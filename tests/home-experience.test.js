@@ -160,6 +160,59 @@ test("the homepage has no 3D scene, explorer, greeting or admin link", async () 
   assert.doesNotMatch(source, /three|space\.jsx|"\.\/space"/);
 });
 
+test("home and compact footers show mumao.cc and both official filing links", async () => {
+  const { SiteFooter } = await vite.ssrLoadModule("/src/site-chrome.jsx");
+  await mount(
+    React.createElement(
+      React.Fragment,
+      null,
+      React.createElement(SiteFooter, { home: true }),
+      React.createElement(SiteFooter, { home: false }),
+    ),
+  );
+  const filings = [
+    ["粤ICP备2026191714号", "https://beian.miit.gov.cn/"],
+    [
+      "粤公网安备44010602017996号",
+      "https://beian.mps.gov.cn/#/query/webSearch?code=44010602017996",
+      "/img/gongan-beian.png",
+    ],
+  ];
+  for (const selector of ["footer:not(.is-compact)", "footer.is-compact"]) {
+    const footer = document.querySelector(selector);
+    assert.ok(footer, selector);
+    assert.ok(footer.textContent.includes("mumao.cc"));
+    for (const [label, href, icon] of filings) {
+      const link = footer.querySelector(`a[href="${href}"]`);
+      assert.ok(link, `${selector} · ${label}`);
+      assert.equal(link.textContent.trim(), label);
+      assert.equal(link.target, "_blank");
+      assert.ok(link.relList.contains("noopener"));
+      assert.ok(link.relList.contains("noreferrer"));
+      if (icon) assert.ok(link.querySelector(`img[src="${icon}"]`));
+    }
+  }
+});
+
+function checkTreeLink() {
+  const links = document.querySelectorAll('a.work-row[href="https://tree.mumao.cc/"]');
+  assert.equal(links.length, 1);
+  assert.equal(links[0].querySelector(".work-row-title").textContent, "平安夜圣诞树");
+}
+
+function checkWorkOrder() {
+  assert.deepEqual(titles(".work-feature-title"), [
+    "项目甲",
+    "太阳系 · 人类造物图谱",
+  ]);
+  assert.deepEqual(titles(".work-row-title"), [
+    "九格 · 图片生成器",
+    "平安夜圣诞树",
+    "项目乙",
+  ]);
+  checkTreeLink();
+}
+
 test("work follows the design order without inventing projects", async () => {
   serve(
     sample({
@@ -176,11 +229,7 @@ test("work follows the design order without inventing projects", async () => {
     }),
   );
   await mount(React.createElement(App));
-  assert.deepEqual(titles(".work-feature-title"), [
-    "项目甲",
-    "太阳系 · 人类造物图谱",
-  ]);
-  assert.deepEqual(titles(".work-row-title"), ["九格 · 图片生成器", "项目乙"]);
+  checkWorkOrder();
   assert.doesNotMatch(text(), /待补充/);
   assert.ok(document.querySelector('.work-feature[href="/solar/"]'));
   assert.ok(document.querySelector('.work-row[href="/nine-grid/"]'));
@@ -192,7 +241,8 @@ test("work follows the design order without inventing projects", async () => {
     "太阳系 · 人类造物图谱",
     "九格 · 图片生成器",
   ]);
-  assert.equal(document.querySelector(".work-row"), null);
+  assert.deepEqual(titles(".work-row-title"), ["平安夜圣诞树"]);
+  checkTreeLink();
 });
 
 test("photos hide when there are no stories and link to details when there are", async () => {
@@ -322,6 +372,7 @@ test("projects filter by category from a keyboard-operable segmented control", a
     }),
   );
   await mount(React.createElement(App));
+  checkWorkOrder();
   const group = document.querySelector('[aria-label="按分类筛选作品"]');
   const buttons = () => [...group.querySelectorAll("button")];
   assert.deepEqual(
@@ -344,6 +395,13 @@ test("projects filter by category from a keyboard-operable segmented control", a
     ),
   );
   assert.equal(buttons()[0].getAttribute("aria-pressed"), "true");
+  await act(async () => buttons()[2].click());
+  assert.equal(buttons()[2].getAttribute("aria-pressed"), "true");
+  assert.deepEqual(titles(".work-row-title"), [
+    "太阳系 · 人类造物图谱",
+    "平安夜圣诞树",
+  ]);
+  checkTreeLink();
 });
 
 test("segmented arrows wrap and only the active option is a tab stop", async () => {

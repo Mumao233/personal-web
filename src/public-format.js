@@ -27,7 +27,7 @@ export const openSurveys = (surveys = []) =>
 
 export const storyImage = (story) => story.cover || story.photos?.[0] || "";
 
-// Design order: first project, the Atlas, Nine Grid, then remaining projects.
+// Keep the first project and the Atlas featured, then list the other built-ins.
 export function worksFrom(projects = []) {
   const [first, ...rest] = projects.map((project) => ({
     ...project,
@@ -44,6 +44,7 @@ export function worksFrom(projects = []) {
     ...(first ? [first] : []),
     builtInWorks.solar,
     builtInWorks.nineGrid,
+    builtInWorks.christmasTree,
     ...rest,
   ];
 }

@@ -155,6 +155,28 @@ export function SiteHeader({ page, name, dark = false, visitSequence }) {
   );
 }
 
+function FilingLinks() {
+  return (
+    <div className="footer-filings">
+      <a
+        href="https://beian.miit.gov.cn/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        粤ICP备2026191714号
+      </a>
+      <a
+        href="https://beian.mps.gov.cn/#/query/webSearch?code=44010602017996"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img src="/img/gongan-beian.png" width="18" height="20" alt="" />
+        粤公网安备44010602017996号
+      </a>
+    </div>
+  );
+}
+
 export function SiteFooter({ home }) {
   const year = new Date().getFullYear();
   const legal = `${footerContent.domain} · © ${year} ${footerContent.owner}`;
@@ -163,6 +185,7 @@ export function SiteFooter({ home }) {
       <footer className="site-footer is-compact">
         <div className="site-footer-inner">
           <span className="footer-name-small">{footerContent.name}</span>
+          <FilingLinks />
           <span className="meta">{legal}</span>
         </div>
       </footer>
@@ -193,6 +216,7 @@ export function SiteFooter({ home }) {
         </div>
         <div className="footer-legal meta">
           <span>{footerContent.domain}</span>
+          <FilingLinks />
           <span>
             © {year} {footerContent.owner}
           </span>

@@ -96,6 +96,9 @@ html[data-surface="public"] {
   & .hover-preview.is-visible {
     opacity: 1;
   }
+  & :is(.hover-preview, .row-thumb)[src="/images/christmas-tree.png"] {
+    object-position: 50% 11%;
+  }
   & .row-thumb {
     display: none;
   }

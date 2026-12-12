@@ -479,6 +479,7 @@ html[data-surface="public"] {
   & .footer-legal {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding-top: 20px;
@@ -487,7 +488,7 @@ html[data-surface="public"] {
   & .site-footer.is-compact .site-footer-inner {
     flex-flow: row wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 16px;
     padding: 40px var(--layout-gutter);
   }
@@ -495,6 +496,32 @@ html[data-surface="public"] {
     font-family: var(--font-serif-en);
     font-style: italic;
     font-size: 32px;
+  }
+  & .footer-filings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 16px;
+    color: var(--color-dark-body);
+    font-family: var(--font-sans-zh);
+    font-size: 13px;
+    letter-spacing: normal;
+  }
+  & .footer-filings a {
+    gap: 5px;
+    white-space: nowrap;
+  }
+  & .footer-filings a:hover,
+  & .footer-filings a:focus-visible {
+    color: var(--color-dark-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 979px) {
+    & .footer-filings {
+      order: 1;
+      flex-basis: 100%;
+    }
   }
 
   @media (max-width: 759px) {
